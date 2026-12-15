@@ -1,7 +1,12 @@
 from robot import Robot
 
-instructions =
+instructions = ""
+with open("instructions.txt", "r") as f:
+    for line in f:
+        for ch in line:
+            if ch.isalpha():                
+                instructions += ch
 
-bot = bot(instructions)
+bot = Robot()
 
-print(f"The robot travelled a total of {robot.process_instructions()}")
+print(f"The robot travelled a total of {bot.process_instructions(instructions)}")
